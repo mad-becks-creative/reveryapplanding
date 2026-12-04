@@ -11,12 +11,12 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* Hallmark · shape: Split Studio, quieted (was Bento Grid, draw 1cff32) · genre: editorial · theme: brand, with Coral's material by request · redesign: restyle · job: subscribe
- * paper: oklch(97% 0.006 55) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · outlier: Zilla Slab, memory text inside the app samples only · hero: Stage (the head on 1 to 5, one memory and its reply as cards on the desk on 7 to 12) · nav: edge-aligned · footer: statement · signature: one memory handed back on this day, dated today, with a reply card tucked against it
+ * paper: oklch(97% 0.006 55) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · outlier: Zilla Slab, memory text inside the app samples only · hero: Stage (the head on 1 to 5, one memory and its reply as cards on the desk on 7 to 12) · nav: edge-aligned · footer: statement · signature: one memory written tonight with Sam, the reply tucked against it as a second card
  * axes: light/grotesk-sans/chromatic-green · posture: Restrained · contrast: pass · fold: pass · imagery: product sample in hero, private, shared · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: P, the page argues less than it shows; cut to one memory in the hero and plain steps below, so each screen holds one thing with room around it */
 /* Hallmark · answered F7 · avatars, the heart pill, the add and reply buttons and the Poem tag are round in the app itself (Revery design system: fully circular avatars, pill tags and reaction chips) */
 /* Hallmark · dismissed F4 · the selected Private or Shared stop is a cotton card riding in a pressed groove, not a filled primary button */
-/* Hallmark · reworded "Your memories memories are scattered across three apps. Nobody ever looks back at them." (the old h1, its screen-reader word and live word read together) to the hero "Your memories, handed back on this day." · 58 names the 15-word hero head; the old line now sits as the statement under the hero */
+/* Hallmark · reworded "Your memories memories are scattered across three apps. Nobody ever looks back at them." (the old h1, its screen-reader word and live word read together) to the hero "Your days, written with your people." · 58 names the 15-word hero head; capturing together leads, On this day stays a step below; the old line now sits as the statement under the hero */
 /* Hallmark · reworded every em dash in copy, the title and the form messages to a comma, colon or full stop · 19 names the dash */
 /* Hallmark · dropped the Capture draft and the calendar month from the habits, and the three-year and five-year posts from the hero · the user found the page too busy; the steps keep every word */
 @import url("./tokens.css");
@@ -209,7 +209,7 @@ html:not(.js) .mode + .mode { margin-top: var(--space-2xl); }
     <section class="hero desk" aria-labelledby="hero-title">
       <div class="container cols hero__grid">
         <div class="hero__text">
-          <h1 id="hero-title">Your memories, handed back on this day.</h1>
+          <h1 id="hero-title">Your days, written with your people.</h1>
           <p class="lead hero__lede">A private space where couples, families and close friends capture life together.</p>
           <div class="cta-row">
             <form class="waitlist-form" id="waitlist">
@@ -224,17 +224,16 @@ html:not(.js) .mode + .mode { margin-top: var(--space-2xl); }
         </div>
 
         <figure class="hero__stage">
-          <article class="stock memory" data-slot="hero" data-kind="product" data-alt="A memory from a year ago today, handed back by revery's On this day">
-            <p class="memory__bar"><span class="memory__title">On this day</span><time class="memory__date" data-today></time></p>
+          <article class="stock memory" data-slot="hero" data-kind="product" data-alt="A shared memory in revery, written tonight with Sam, who has added to it">
             <div class="post">
-              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">S</span></span><span>In <b>Home</b></span><span class="post__when">A year ago</span></p>
+              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">S</span></span><span>In <b>Home</b></span><span class="post__when">Tonight</span></p>
               <p class="post__names"><b>You</b> and <b>Sam</b></p>
               <p class="post__text">First night in the new flat. Takeaway on the floor, no furniture yet.</p>
               <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>2</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="post__replies">1 reply</span><span class="reply-btn" aria-hidden="true"><svg><use href="#i-reply"/></svg></span></p>
             </div>
           </article>
           <div class="stock reply-card reply">
-            <p class="reply__head"><span class="avatar" aria-hidden="true">S</span><span>Sam</span><span>a year ago</span></p>
+            <p class="reply__head"><span class="avatar" aria-hidden="true">S</span><span>Sam</span><span>just now</span></p>
             <p class="reply__text">Best dinner we’ve had here, honestly.</p>
           </div>
         </figure>
