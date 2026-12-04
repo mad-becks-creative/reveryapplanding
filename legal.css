@@ -1,9 +1,7 @@
 /* Hallmark · shape: Long Document · genre: editorial · theme: brand · redesign: restyle · copy: verbatim
  * paper: oklch(100% 0 0) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · hero: Banner (the title and its date, then the text) · nav: edge-aligned · footer: statement · signature: kept, the numbered sections with their numbers hanging in the margin
- * axes: light/grotesk-sans/chromatic-green · posture: Restrained · surface: absolute · contrast: pass · fold: pass · imagery: none · v2.0.0 */
+ * axes: light/grotesk-sans/chromatic-green · posture: Restrained · contrast: pass · fold: pass · imagery: none · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E5 S3 R5 V3 · weakest: S, a legal page is a legal page; it earns its keep by reading easily and by sharing the home page's chrome, so nothing was added to it */
-/* Hallmark · waive 7b · stamp says surface: absolute, contrast passes · paper white is the Revery Design System's own bg in tokens.json, shared with the home page */
-/* Hallmark · waive 22 · the only zero-chroma values are the three brand whites · revery's tokens.json sets bg, surface and accent-contrast to pure white; every grey is already tinted green */
 /* Used by /privacy, /terms and the /@handle page (functions/[handle].js). */
 @import url("./tokens.css");
 @import url("./base.css");

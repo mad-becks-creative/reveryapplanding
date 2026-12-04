@@ -1,6 +1,34 @@
 [
  {
   "mode": "redesign",
+  "depth": "restyle",
+  "scope": "site",
+  "shape": "Split Studio, quieted",
+  "theme": "brand + Coral material",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Stage",
+  "nav": "edge-aligned, over the desk",
+  "footer": "statement",
+  "imagery": "product sample in hero, private, shared",
+  "photos": [],
+  "entry": "/",
+  "fingerprint": "Hanging|Asymmetric spans|Bleed-colour block|Solid|Inline with the text|None",
+  "sections": [
+   "Hero (one memory on the desk)",
+   "Statement",
+   "Switcher",
+   "Steps",
+   "Rows on band",
+   "Grid",
+   "Form on desk"
+  ],
+  "signature": "one memory handed back on this day, with a reply card",
+  "waived": [],
+  "prompt": "calm the waitlist landing page; Coral as inspiration, keep the green",
+  "date": "2026-12-04"
+ },
+ {
+  "mode": "redesign",
   "depth": "full",
   "scope": "page",
   "shape": "Bento Grid",

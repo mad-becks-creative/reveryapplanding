@@ -10,42 +10,45 @@
 <link rel="preload" href="/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* Hallmark · shape: Bento Grid (draw 1cff32) · genre: editorial · theme: brand · redesign: full · job: subscribe
- * paper: oklch(100% 0 0) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · outlier: Zilla Slab, memory text inside the app samples only · hero: Index (the On this day screen across the width, the head above it) · nav: edge-aligned · footer: statement · signature: the On this day screen, dated today, handing back a year, three years and five years ago
- * axes: light/grotesk-sans/chromatic-green · posture: Restrained · surface: absolute · contrast: pass · fold: pass · imagery: product sample in hero, private, shared, capture, calendar · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the old page argued the problem (three apps, nobody looks back); the hero now leads with the answer and the problem keeps its own screen as a statement */
-/* Hallmark · waive 7b · stamp says surface: absolute, contrast passes · paper, raised and accent-ink white are the Revery Design System's own bg, surface and accent-contrast in tokens.json, kept with the brand */
-/* Hallmark · waive 22 · the only zero-chroma values are the three brand whites · revery's tokens.json sets bg, surface and accent-contrast to pure white; every grey is already tinted green */
+/* Hallmark · shape: Split Studio, quieted (was Bento Grid, draw 1cff32) · genre: editorial · theme: brand, with Coral's material by request · redesign: restyle · job: subscribe
+ * paper: oklch(97% 0.006 55) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · outlier: Zilla Slab, memory text inside the app samples only · hero: Stage (the head on 1 to 5, one memory and its reply as cards on the desk on 7 to 12) · nav: edge-aligned · footer: statement · signature: one memory handed back on this day, dated today, with a reply card tucked against it
+ * axes: light/grotesk-sans/chromatic-green · posture: Restrained · contrast: pass · fold: pass · imagery: product sample in hero, private, shared · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: P, the page argues less than it shows; cut to one memory in the hero and plain steps below, so each screen holds one thing with room around it */
 /* Hallmark · answered F7 · avatars, the heart pill, the add and reply buttons and the Poem tag are round in the app itself (Revery design system: fully circular avatars, pill tags and reaction chips) */
-/* Hallmark · dismissed F4 · the selected Private or Shared tab is a raised pill in the segmented control, not a filled primary button */
-/* Hallmark · dismissed render · Turnstile rejects localhost as a host; on revery.club the widget renders and the forms post */
+/* Hallmark · dismissed F4 · the selected Private or Shared stop is a cotton card riding in a pressed groove, not a filled primary button */
 /* Hallmark · reworded "Your memories memories are scattered across three apps. Nobody ever looks back at them." (the old h1, its screen-reader word and live word read together) to the hero "Your memories, handed back on this day." · 58 names the 15-word hero head; the old line now sits as the statement under the hero */
 /* Hallmark · reworded every em dash in copy, the title and the form messages to a comma, colon or full stop · 19 names the dash */
+/* Hallmark · dropped the Capture draft and the calendar month from the habits, and the three-year and five-year posts from the hero · the user found the page too busy; the steps keep every word */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./chrome.css");
 
-/* ---- Chrome ---- */
 .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
-/* ---- Hero: the head above, the On this day screen across the width ---- */
-.hero { padding-block: var(--space-lg); }
-.hero__grid { min-height: calc(100svh - 80px - var(--space-lg) - var(--space-lg)); align-content: center; row-gap: var(--space-lg); }
-.hero h1 { grid-column: 1 / span 10; max-width: 18ch; line-height: 1; }
-.hero__lede { grid-column: 1 / span 5; align-self: end; color: var(--color-ink-2); }
-.hero .cta-row { grid-column: 7 / span 6; align-self: end; }
-.otd { grid-column: 1 / -1; margin: var(--space-xs) 0 0; padding: var(--space-lg); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--space-md); }
-.otd[data-slot] { background: var(--color-paper-2); }
-.otd__bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
-.otd__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.01em; }
-.otd__date { font-size: var(--text-sm); color: var(--color-ink-2); }
-.otd__entries { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto; gap: var(--space-md); }
-.post--lead { grid-row: span 2; }
+/* ---- Paper objects: one light from the left, every shadow falls right ---- */
+.stock { background-color: var(--color-raised); background-image: linear-gradient(100deg, var(--color-raised), transparent 45%), var(--tex-cotton); border-radius: var(--radius-stock); box-shadow: var(--edge-stock), var(--cast-card); color: var(--color-ink); }
+.desk { background-color: var(--color-desk); background-image: radial-gradient(90% 120% at 0% 30%, var(--color-raised), transparent 62%), var(--tex-desk); }
+
+/* ---- Hero: the head on the left, one memory on the desk on the right ---- */
+/* The top bar lies over the hero, so the desk runs to the top of the screen. */
+.nav--over { position: absolute; inset-inline: 0; top: 0; z-index: var(--z-raised); }
+.hero { padding-block: calc(80px + var(--space-xl)) var(--space-3xl); }
+.hero__grid { min-height: calc(100svh - 80px - var(--space-xl) - var(--space-3xl)); align-items: center; }
+.hero__text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-xl); }
+.hero h1 { max-width: 11ch; line-height: 1.02; }
+.hero__lede { color: var(--color-ink-2); max-width: 34ch; }
+.hero__stage { grid-column: 7 / span 6; position: relative; margin: 0; padding-bottom: var(--space-3xl); }
+.memory { position: relative; z-index: var(--z-base); padding: var(--space-xl); transform: rotate(-1.2deg); }
+.memory[data-slot] { overflow: visible; background-color: var(--color-raised); background-image: linear-gradient(100deg, var(--color-raised), transparent 45%), var(--tex-cotton); }
+.memory__bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-md); margin-bottom: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.memory__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); letter-spacing: -0.01em; }
+.memory__date { font-size: var(--text-sm); color: var(--color-ink-2); }
+.reply-card { position: absolute; z-index: var(--z-raised); right: calc(-1 * var(--space-md)); bottom: 0; width: min(22rem, 64%); padding: var(--space-lg); transform: rotate(2.2deg); }
 
 /* A post and its replies, as the app draws them (Revery design system,
    Option 1: Zilla Slab memory text, Space Grotesk labels, warm tag and
    reaction chips, replies on the soft accent). */
-.post { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-raised); }
+.post { display: flex; flex-direction: column; gap: var(--space-md); }
 .post__head { display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink-2); }
 .post__head b { font-weight: 500; color: var(--color-accent); }
 .post__when { margin-left: auto; font-family: var(--font-body); font-weight: 400; white-space: nowrap; }
@@ -56,34 +59,35 @@
 .avatar--you { background: var(--color-accent); color: var(--color-accent-ink); }
 .post__names { font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); color: var(--color-ink-2); }
 .post__names b { font-weight: 500; color: var(--color-accent); }
-.post__text { font-family: var(--font-outlier); font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink); max-width: 34ch; }
-.post--lead .post__text { font-size: var(--text-xl); line-height: 1.35; }
+.post__text { font-family: var(--font-outlier); font-size: var(--text-xl); line-height: 1.4; color: var(--color-ink); max-width: 30ch; }
 .tag, .react, .react-add, .reply-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 2.25rem; border-radius: var(--radius-pill); background: var(--color-warm-fill); box-shadow: inset 0 0 0 1px var(--color-warm-edge); color: var(--color-warm-text); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); }
 .tag, .react { align-self: flex-start; padding: 0 var(--space-sm); }
 .react-add, .reply-btn { width: 2.25rem; background: transparent; }
 .tag svg, .react svg, .react-add svg, .reply-btn svg { width: 1.125rem; height: 1.125rem; color: var(--color-warm-icon); flex-shrink: 0; }
-.post__foot { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.post__foot { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-xs); }
 .post__replies { margin-left: auto; font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
-.reply { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-accent-soft); }
+.reply { display: flex; flex-direction: column; gap: var(--space-xs); }
+.reply--bubble { padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-accent-soft); }
 .reply__head { display: flex; align-items: center; gap: var(--space-xs); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
 .reply__head span:last-child { color: var(--color-ink-2); font-weight: 400; }
-.reply .avatar { width: 1.75rem; height: 1.75rem; box-shadow: none; background: var(--color-raised); }
+.reply .avatar { width: 1.75rem; height: 1.75rem; box-shadow: none; }
 .reply__text { font-family: var(--font-outlier); font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink); }
 
 /* ---- The waitlist form, used twice ---- */
 .cta-row { display: flex; flex-direction: column; gap: var(--space-xs); }
-.waitlist-form { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.waitlist-form { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 /* display:flex above beats the browser's own [hidden] rule; base.css restates it. */
-.waitlist-form input[type=email] { flex: 1 1 15rem; min-width: 0; height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); outline: 2px solid transparent; outline-offset: -2px; }
+.waitlist-form input[type=email] { flex: 1 1 15rem; min-width: 0; height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-stock); background: var(--color-raised); color: var(--color-ink); font-size: var(--text-md); outline: 2px solid transparent; outline-offset: -2px; }
 .waitlist-form input[type=email]::placeholder { color: var(--color-ink-2); }
 .waitlist-form input[type=email]:hover { border-color: var(--color-ink); }
 .waitlist-form input[type=email]:focus-visible { outline-color: var(--color-focus); }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-input); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-accent-hover); }
-.btn:active { transform: translateY(1px); }
+/* A letterpress card in the brand green: lifts on hover, presses on click. */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background: var(--color-accent); color: var(--color-accent-ink); box-shadow: var(--cast-stock); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hover); transform: translateY(-1px); box-shadow: var(--cast-stock-lift); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled, .btn[aria-disabled=true] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.btn[aria-disabled=true]:hover { background: var(--color-accent); }
+.btn[aria-disabled=true]:hover { background: var(--color-accent); box-shadow: var(--cast-stock); }
 .form-status { min-height: 1lh; font-size: var(--text-sm); color: var(--color-ink); }
 .form-status:focus { outline: none; }
 /* The Turnstile widget is invisible, but its container is still a flex item and
@@ -93,8 +97,8 @@
 .decoy { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* ---- The statement: the problem, with the word that types ---- */
-.scattered { padding-block: var(--section-gap-s); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.statement { grid-column: 1 / span 11; font-family: var(--font-display); font-weight: 600; font-size: var(--text-display-s); line-height: 1.08; letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; max-width: 26ch; overflow-wrap: break-word; min-width: 0; }
+.scattered { padding-block: var(--section-gap); }
+.statement { grid-column: 1 / span 11; font-family: var(--font-display); font-weight: 600; font-size: var(--text-display-s); line-height: 1.08; letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; max-width: 24ch; overflow-wrap: break-word; min-width: 0; }
 /* The noun is retyped through three words, once, so the sentence names all three
    places without reading as a list. It types into a slot held open at the width
    of the widest word ("messages" in Space Grotesk), so nothing after it moves. */
@@ -107,104 +111,77 @@
 .swap-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- Private and shared: one entry, switched ---- */
-.modes { padding-block: var(--section-gap); }
+.modes { padding-block: var(--section-gap-s) var(--section-gap-l); }
 .modes__head { grid-column: 1 / span 5; align-self: center; display: flex; flex-direction: column; gap: var(--space-lg); }
 .modes__head h2 { font-size: var(--text-section); }
 .modes__head .lead { color: var(--color-ink-2); }
-.modes__switch { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: var(--space-lg); }
-.seg { display: inline-flex; align-self: flex-start; gap: var(--space-3xs); padding: var(--space-3xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
-.seg button { min-height: 44px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font-size: var(--text-md); font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.modes__switch { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: var(--space-xl); }
+/* A choice of two is a groove pressed into the paper, a card riding in it. */
+.seg { display: inline-flex; align-self: flex-start; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--space-sm); background: var(--color-paper-2); box-shadow: var(--press-groove); }
+.seg button { min-height: 44px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background: transparent; color: var(--color-ink-2); font-size: var(--text-md); font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .seg button:hover { color: var(--color-ink); }
 .seg button:active { transform: translateY(1px); }
 .seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .seg button:disabled { opacity: 0.55; cursor: not-allowed; }
-.seg button[aria-selected=true] { background: var(--color-raised); color: var(--color-ink); box-shadow: var(--shadow-card); }
+.seg button[aria-selected=true] { background: var(--color-raised); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock); }
 html:not(.js) .seg { display: none; }
-.mode { display: flex; flex-direction: column; gap: var(--space-lg); }
-html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
-.mode__shot { margin: 0; min-height: 21rem; padding: var(--space-xl); border-radius: var(--radius-card); display: flex; flex-direction: column; justify-content: center; }
-.mode__shot[data-slot] { background: var(--color-paper-2); }
-.mode__shot .post__text { font-size: var(--text-xl); line-height: 1.35; }
+.mode { display: flex; flex-direction: column; gap: var(--space-xl); }
+html:not(.js) .mode + .mode { margin-top: var(--space-2xl); }
+.mode__shot { margin: 0; padding: var(--space-xl); min-height: 19rem; display: flex; flex-direction: column; justify-content: center; }
+.mode__shot[data-slot] { overflow: visible; background-color: var(--color-raised); background-image: linear-gradient(100deg, var(--color-raised), transparent 45%), var(--tex-cotton); }
 .mode__copy { color: var(--color-ink-2); max-width: 52ch; }
 .mode__copy b { color: var(--color-ink); font-weight: 600; }
 
-/* ---- Three habits, as a bento ---- */
-.habits { padding-block: var(--section-gap-s) var(--section-gap); }
-.habits h2 { margin-bottom: var(--space-2xl); }
-.bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(18rem, auto); gap: var(--gap-columns); counter-reset: habit; }
-.tile { counter-increment: habit; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
-.tile h3::before { content: counter(habit); margin-right: var(--space-sm); color: var(--color-accent); }
-.tile p { color: var(--color-ink-2); max-width: 46ch; }
-.tile--capture { grid-column: 1 / span 7; }
-.tile--organize { grid-column: 8 / span 5; grid-row: span 2; }
-.tile--look { grid-column: 1 / span 7; justify-content: flex-end; }
-.tile--look p { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -0.015em; color: var(--color-ink); max-width: 30ch; }
-.mini { margin: auto 0 0; padding-top: var(--space-lg); border-radius: var(--radius-input); }
-.mini[data-slot] { background: transparent; }
-.compose { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-input); background: var(--color-raised); }
-.compose__text { font-family: var(--font-outlier); font-size: var(--text-xl); line-height: 1.35; color: var(--color-ink); }
-.compose__people { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
-.chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent); font-weight: 600; }
-.chip--add { background: transparent; color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule-2); font-weight: 400; }
-.cal { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-input); background: var(--color-raised); }
-.cal__bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); }
-.cal__month { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); }
-.cal__views { display: flex; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
-.cal__views .on { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
-.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2xs); text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
-.cal__grid .dow { color: var(--color-ink-2); padding-bottom: var(--space-2xs); }
-.cal__grid .d { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-pill); color: var(--color-ink); }
-.cal__grid .private { box-shadow: inset 0 0 0 2px var(--color-accent); }
-.cal__grid .shared { background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
-.cal__filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--text-sm); }
-.cal__filter span { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--space-sm); border-radius: var(--radius-pill); color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
-.cal__filter .on { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
+/* ---- Three habits, as plain steps ---- */
+.habits { padding-block: var(--section-gap-s) var(--section-gap-l); }
+.habits h2 { margin-bottom: var(--space-3xl); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); counter-reset: habit; }
+.steps li { counter-increment: habit; display: flex; flex-direction: column; gap: var(--space-md); }
+.steps li::before { content: counter(habit); font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1; color: var(--color-accent); }
+.steps p { color: var(--color-ink-2); max-width: 34ch; }
 
 /* ---- Trust, on the dark band ---- */
-.trust { padding-block: var(--section-gap-s); background: var(--color-band); color: var(--color-band-ink); }
+.trust { padding-block: var(--section-gap); background: var(--color-band); color: var(--color-band-ink); }
 .trust__head { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-lg); }
 .trust h2 { color: var(--color-band-ink); font-size: var(--text-section); }
 .trust__head p { color: var(--color-band-muted); font-size: var(--text-lead); line-height: 1.45; }
 .trust-list { grid-column: 7 / span 6; margin: 0; display: flex; flex-direction: column; }
-.trust-list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-band-rule); }
+.trust-list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-band-rule); }
 .trust-list > div:last-child { border-bottom: var(--rule-hair) solid var(--color-band-rule); }
 .trust-list dt { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-band-accent); }
 .trust-list dd { margin: 0; color: var(--color-band-ink); }
 
 /* ---- Who it is for ---- */
-.who { padding-block: var(--section-gap); }
-.who h2 { margin-bottom: var(--space-2xl); }
+.who { padding-block: var(--section-gap-l); }
+.who h2 { margin-bottom: var(--space-3xl); }
 .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.people li { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-ink); }
+.people li { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .people h3 { font-size: var(--text-2xl); }
 .people p { color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; max-width: 30ch; }
 
-/* ---- The close ---- */
-.final-cta { padding-block: var(--section-gap-s); background: var(--color-paper-2); color: var(--color-ink); }
+/* ---- The close, back on the desk ---- */
+.final-cta { padding-block: var(--section-gap); color: var(--color-ink); }
 .final-cta h2 { grid-column: 1 / span 6; font-size: var(--text-section); }
 .final-cta .cta-row { grid-column: 8 / span 5; align-self: end; }
 
-
 @media (max-width: 60rem) {
-  .hero__grid { min-height: 0; grid-template-rows: none; }
-  .hero h1, .hero__lede, .hero .cta-row, .modes__head, .modes__switch, .trust__head, .trust-list, .final-cta h2, .final-cta .cta-row, .statement { grid-column: 1 / -1; }
-  .otd__entries { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .post--lead { grid-column: 1 / -1; grid-row: auto; }
+  .hero__grid { min-height: 0; row-gap: var(--space-2xl); }
+  .hero__text, .hero__stage, .modes__head, .modes__switch, .trust__head, .trust-list, .final-cta h2, .final-cta .cta-row, .statement { grid-column: 1 / -1; }
+  .hero__stage { padding-bottom: 0; }
+  .memory { transform: none; }
+  .reply-card { position: relative; right: auto; bottom: auto; width: auto; margin: calc(-1 * var(--space-md)) 0 0 var(--space-2xl); transform: rotate(1.5deg); }
   .modes__switch, .trust-list, .final-cta .cta-row { margin-top: var(--space-xl); }
-  .tile--capture, .tile--organize, .tile--look { grid-column: 1 / -1; grid-row: auto; }
-  .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .steps, .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
 }
 @media (max-width: 40rem) {
-  .otd { padding: var(--space-md); }
-  .otd__entries { grid-template-columns: minmax(0, 1fr); }
-  .mode__shot { padding: var(--space-md); min-height: 0; }
-  .tile { padding: var(--space-lg); }
+  .memory, .mode__shot { padding: var(--space-lg); }
+  .reply-card { margin-left: var(--space-lg); }
   .trust-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .waitlist-form .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .seg button { transition: none; }
-  .btn:active, .seg button:active { transform: none; }
+  .btn:hover, .btn:active, .seg button:active { transform: none; }
   /* The script bails out under the same query, so nothing types: let the word
      sit at its own width rather than in a slot held open for "messages". */
   .swap-caret, .swap-slot { display: none; }
@@ -221,7 +198,7 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
     <symbol id="i-poem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l8.385-8.415a2.1 2.1 0 0 0-2.97-2.97l-8.415 8.385v3h3z"/><path d="M16 5l3 3"/><path d="M9 7.07a7 7 0 0 0 1 13.93a7 7 0 0 0 6.929-6"/></symbol>
   </svg>
 
-  <header class="nav">
+  <header class="nav nav--over">
     <div class="container">
       <a class="wordmark" href="/" aria-label="revery, home">revery</a>
       <p class="nav__note">Coming soon</p>
@@ -229,46 +206,36 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero desk" aria-labelledby="hero-title">
       <div class="container cols hero__grid">
-        <h1 id="hero-title">Your memories, handed back on this day.</h1>
-        <p class="lead hero__lede">A private space where couples, families and close friends capture life together.</p>
-        <div class="cta-row">
-          <form class="waitlist-form" id="waitlist">
-            <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" aria-describedby="waitlist-status" autocomplete="email" spellcheck="false">
-            <input type="hidden" name="source" value="hero">
-            <input class="decoy" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="turnstile" data-widget></div>
-            <button type="submit" class="btn">Notify me at launch</button>
-          </form>
-          <div class="form-status" id="waitlist-status" role="status" aria-live="polite" tabindex="-1"></div>
+        <div class="hero__text">
+          <h1 id="hero-title">Your memories, handed back on this day.</h1>
+          <p class="lead hero__lede">A private space where couples, families and close friends capture life together.</p>
+          <div class="cta-row">
+            <form class="waitlist-form" id="waitlist">
+              <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" aria-describedby="waitlist-status" autocomplete="email" spellcheck="false">
+              <input type="hidden" name="source" value="hero">
+              <input class="decoy" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="turnstile" data-widget></div>
+              <button type="submit" class="btn">Notify me at launch</button>
+            </form>
+            <div class="form-status" id="waitlist-status" role="status" aria-live="polite" tabindex="-1"></div>
+          </div>
         </div>
 
-        <figure class="otd" data-slot="hero" data-kind="product" data-alt="The On this day screen in revery: entries from one, three and five years ago today">
-          <div class="otd__bar">
-            <p class="otd__title">On this day</p>
-            <time class="otd__date" data-today></time>
-          </div>
-          <div class="otd__entries">
-            <article class="post post--lead">
+        <figure class="hero__stage">
+          <article class="stock memory" data-slot="hero" data-kind="product" data-alt="A memory from a year ago today, handed back by revery's On this day">
+            <p class="memory__bar"><span class="memory__title">On this day</span><time class="memory__date" data-today></time></p>
+            <div class="post">
               <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">S</span></span><span>In <b>Home</b></span><span class="post__when">A year ago</span></p>
               <p class="post__names"><b>You</b> and <b>Sam</b></p>
               <p class="post__text">First night in the new flat. Takeaway on the floor, no furniture yet.</p>
               <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>2</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="post__replies">1 reply</span><span class="reply-btn" aria-hidden="true"><svg><use href="#i-reply"/></svg></span></p>
-              <div class="reply">
-                <p class="reply__head"><span class="avatar" aria-hidden="true">S</span><span>Sam</span><span>a year ago</span></p>
-                <p class="reply__text">Best dinner we’ve had here, honestly.</p>
-              </div>
-            </article>
-            <article class="post">
-              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span></span><span><b>You</b></span><span class="post__when">Three years ago</span></p>
-              <p class="post__text">Told Mum about the new job. She cried before I finished.</p>
-            </article>
-            <article class="post">
-              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">J</span><span class="avatar">R</span></span><span>In <b>Lake crew</b></span><span class="post__when">Five years ago</span></p>
-              <p class="post__text">Lake swim at seven. Five of us, one towel.</p>
-              <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>4</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></p>
-            </article>
+            </div>
+          </article>
+          <div class="stock reply-card reply">
+            <p class="reply__head"><span class="avatar" aria-hidden="true">S</span><span>Sam</span><span>a year ago</span></p>
+            <p class="reply__text">Best dinner we’ve had here, honestly.</p>
           </div>
         </figure>
       </div>
@@ -292,7 +259,7 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
             <button type="button" role="tab" id="tab-shared" aria-selected="false" aria-controls="panel-shared" tabindex="-1">Shared</button>
           </div>
           <div class="mode" role="tabpanel" id="panel-private" aria-labelledby="tab-private">
-            <figure class="mode__shot" data-slot="private" data-kind="product" data-alt="A private entry in revery, visible only to its writer">
+            <figure class="stock mode__shot" data-slot="private" data-kind="product" data-alt="A private entry in revery, visible only to its writer">
               <article class="post">
                 <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span></span><span><b>You</b></span><span class="post__when">Only you</span></p>
                 <span class="tag"><svg aria-hidden="true"><use href="#i-poem"/></svg>Poem</span>
@@ -302,13 +269,13 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
             <p class="mode__copy"><b>Private.</b> For your eyes only. The thoughts you’re still working out, the moment you want to remember exactly as it felt: nobody sees it unless you decide to.</p>
           </div>
           <div class="mode" role="tabpanel" id="panel-shared" aria-labelledby="tab-shared">
-            <figure class="mode__shot" data-slot="shared" data-kind="product" data-alt="A shared entry in revery, with two people adding their side">
+            <figure class="stock mode__shot" data-slot="shared" data-kind="product" data-alt="A shared entry in revery, with two people adding their side">
               <article class="post">
                 <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">M</span><span class="avatar">D</span></span><span>In <b>Family</b></span><span class="post__when">Sunday</span></p>
                 <p class="post__names"><b>You</b>, <b>Mum</b> and <b>Dad</b></p>
                 <p class="post__text">Her first steps, across the kitchen, straight into the dog.</p>
                 <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>3</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="post__replies">1 reply</span><span class="reply-btn" aria-hidden="true"><svg><use href="#i-reply"/></svg></span></p>
-                <div class="reply">
+                <div class="reply reply--bubble">
                   <p class="reply__head"><span class="avatar" aria-hidden="true">M</span><span>Mum</span><span>Sunday</span></p>
                   <p class="reply__text">I was on the phone and heard the cheer.</p>
                 </div>
@@ -323,36 +290,16 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
     <section id="how" class="habits">
       <div class="container">
         <h2>Three small habits, one shared history.</h2>
-        <ol class="bento">
-          <li class="tile tile--capture">
+        <ol class="steps">
+          <li>
             <h3>Capture</h3>
             <p>Write a moment alone, or bring in the people who were part of it. Takes less time than opening your camera roll.</p>
-            <figure class="mini" data-slot="capture" data-kind="product" data-alt="Writing a new entry in revery and adding the people who were there" aria-hidden="true">
-              <div class="compose">
-                <p class="compose__text">First strawberries from the garden this year.</p>
-                <p class="compose__people">Who was there? <span class="chip">Sam</span><span class="chip">Mum</span><span class="chip chip--add">Add someone</span></p>
-              </div>
-            </figure>
           </li>
-          <li class="tile tile--organize">
+          <li>
             <h3>Organize</h3>
             <p>See your memories however makes sense: scroll through them in a feed, or lay them across the year on a calendar. Filter to just yours, just shared, or everything at once.</p>
-            <figure class="mini" data-slot="calendar" data-kind="product" data-alt="revery’s calendar view of a month, private and shared entries marked" aria-hidden="true">
-              <div class="cal">
-                <div class="cal__bar"><p class="cal__month">June</p><p class="cal__views"><span>Feed</span><span class="on">Calendar</span></p></div>
-                <div class="cal__grid">
-                  <span class="dow">Mo</span><span class="dow">Tu</span><span class="dow">We</span><span class="dow">Th</span><span class="dow">Fr</span><span class="dow">Sa</span><span class="dow">Su</span>
-                  <span class="d">1</span><span class="d">2</span><span class="d shared">3</span><span class="d">4</span><span class="d">5</span><span class="d private">6</span><span class="d shared">7</span>
-                  <span class="d">8</span><span class="d">9</span><span class="d">10</span><span class="d private">11</span><span class="d">12</span><span class="d">13</span><span class="d shared">14</span>
-                  <span class="d">15</span><span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d private">19</span><span class="d shared">20</span><span class="d shared">21</span>
-                  <span class="d">22</span><span class="d">23</span><span class="d private">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d shared">28</span>
-                  <span class="d">29</span><span class="d">30</span>
-                </div>
-                <p class="cal__filter"><span>Just yours</span><span>Just shared</span><span class="on">Everything</span></p>
-              </div>
-            </figure>
           </li>
-          <li class="tile tile--look">
+          <li>
             <h3>Look back, together</h3>
             <p>The point isn’t just writing it down. revery hands back what you wrote a year ago, or five, on this day, so you open it again, together.</p>
           </li>
@@ -385,7 +332,7 @@ html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
       </div>
     </section>
 
-    <section class="final-cta">
+    <section class="final-cta desk">
       <div class="container cols">
         <h2>Start keeping the moments worth remembering.</h2>
         <div class="cta-row">
