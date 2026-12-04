@@ -1,0 +1,18 @@
+/* The chrome every page shares: the top bar and the footer. The home page,
+   the legal pages and the /@handle page import it after tokens.css and base.css. */
+.nav { padding-block: var(--space-lg); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+/* There is no logo yet: the design system sets the name in the type. */
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; border-radius: var(--space-2xs); }
+.wordmark:hover { color: var(--color-accent); }
+.nav__note { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* ---- Footer ---- */
+.footer { padding-block: var(--space-3xl) var(--space-xl); }
+.footer__line { font-family: var(--font-display); font-weight: 600; font-size: var(--text-3xl); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink); max-width: 22ch; margin-bottom: var(--space-3xl); }
+.footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.footer__base .wordmark { font-size: var(--text-lg); margin-right: var(--space-xs); }
+.footer-links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.footer-links a { color: var(--color-ink-2); text-decoration: none; border-radius: var(--space-2xs); }
+.footer-links a:hover { color: var(--color-accent); text-decoration: underline; }
+.footer-links a:active, .wordmark:active { color: var(--color-accent-hover); }

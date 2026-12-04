@@ -51,20 +51,41 @@ function page(handle) {
   <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
-  <div class="wrap">
-    <header class="doc">
-      <a class="wordmark" href="/">revery</a>
-      <h1>@${handle}</h1>
-    </header>
+  <header class="nav">
+    <div class="container">
+      <a class="wordmark" href="/" aria-label="revery, home">revery</a>
+      <p class="nav__note">Coming soon</p>
+    </div>
+  </header>
 
-    <main>
-      <p class="lede">Someone shared their revery link with you. Open it on an
-      iPhone with revery installed to ask to join their circle.</p>
+  <main id="main" class="doc">
+    <div class="container">
+      <header class="doc__head">
+        <h1>@${handle}</h1>
+      </header>
 
-      <p>revery is a private journal you share with a few close people. Not on
-      it yet? <a href="/">Join the waitlist</a>.</p>
-    </main>
-  </div>
+      <div class="doc__body">
+        <p class="lede">Someone shared their revery link with you. Open it on an
+        iPhone with revery installed to ask to join their circle.</p>
+
+        <p>revery is a private journal you share with a few close people. Not on
+        it yet? <a href="/">Join the waitlist</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__base">
+        <p><a class="wordmark" href="/" aria-label="revery, home">revery</a>Mad Becks Creative</p>
+        <ul class="footer-links">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="mailto:support@revery.club">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
 `;

@@ -3,502 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>revery — a private journal you keep together</title>
+<title>revery: a private journal you keep together</title>
 <meta name="description" content="revery is an end-to-end encrypted journal you keep alone or with the people in your life. Capture your days, invite the people who were there, and come back to it together.">
 <link rel="canonical" href="https://revery.club/">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/SpaceGrotesk-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  /* Revery Design System: tokens.json, light and dark (Charcoal) themes. The
-     theme follows the device; there is no toggle. */
-  @font-face{
-    font-family:'Space Grotesk';
-    src:url('/fonts/SpaceGrotesk-SemiBold.woff2') format('woff2');
-    font-weight:600;
-    font-style:normal;
-    font-display:swap;
-  }
-  :root{
-    color-scheme:light dark;
-    --bg:#FFFFFF;
-    --surface:#FFFFFF;
-    --surface-muted:#F7F8F7;
-    --border:#E4E7E4;
-    --border-strong:#CBD2CE;
-    --text-primary:#16211D;
-    --text-secondary:#5B6B65;
-    --accent:#0F6E56;
-    --accent-hover:#0B5744;
-    --accent-soft:#E1F5EE;
-    --accent-contrast:#FFFFFF;
-    --danger:#C0392B;
-    --shadow-card:0 1px 2px rgba(22,33,29,0.04), 0 4px 16px rgba(22,33,29,0.06);
-    --radius-md:10px;
-    --radius-xl:16px;
-    --radius-full:999px;
-    --font-display:'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-sans:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#111213;
-      --surface:#1A1B1D;
-      --surface-muted:#222326;
-      --border:#2E3033;
-      --border-strong:#3A3D41;
-      --text-primary:#ECEDEE;
-      --text-secondary:#A9ACB0;
-      --accent:#5DCAA5;
-      --accent-hover:#78D6B4;
-      --accent-soft:#16352D;
-      --accent-contrast:#04231C;
-      --danger:#E8897E;
-      --shadow-card:0 1px 2px rgba(0,0,0,0.2), 0 4px 20px rgba(0,0,0,0.28);
-    }
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text-primary);
-    font-family:var(--font-sans);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{
-    font-family:var(--font-display);
-    font-weight:600;
-    color:var(--text-primary);
-    letter-spacing:-0.01em;
-  }
-  .wrap{
-    max-width:1040px;
-    margin:0 auto;
-    padding:0 28px;
-  }
+/* Hallmark · shape: Bento Grid (draw 1cff32) · genre: editorial · theme: brand · redesign: full · job: subscribe
+ * paper: oklch(100% 0 0) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · outlier: Zilla Slab, memory text inside the app samples only · hero: Index (the On this day screen across the width, the head above it) · nav: edge-aligned · footer: statement · signature: the On this day screen, dated today, handing back a year, three years and five years ago
+ * axes: light/grotesk-sans/chromatic-green · posture: Restrained · surface: absolute · contrast: pass · fold: pass · imagery: product sample in hero, private, shared, capture, calendar · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the old page argued the problem (three apps, nobody looks back); the hero now leads with the answer and the problem keeps its own screen as a statement */
+/* Hallmark · waive 7b · stamp says surface: absolute, contrast passes · paper, raised and accent-ink white are the Revery Design System's own bg, surface and accent-contrast in tokens.json, kept with the brand */
+/* Hallmark · waive 22 · the only zero-chroma values are the three brand whites · revery's tokens.json sets bg, surface and accent-contrast to pure white; every grey is already tinted green */
+/* Hallmark · answered F7 · avatars, the heart pill, the add and reply buttons and the Poem tag are round in the app itself (Revery design system: fully circular avatars, pill tags and reaction chips) */
+/* Hallmark · dismissed F4 · the selected Private or Shared tab is a raised pill in the segmented control, not a filled primary button */
+/* Hallmark · dismissed render · Turnstile rejects localhost as a host; on revery.club the widget renders and the forms post */
+/* Hallmark · reworded "Your memories memories are scattered across three apps. Nobody ever looks back at them." (the old h1, its screen-reader word and live word read together) to the hero "Your memories, handed back on this day." · 58 names the 15-word hero head; the old line now sits as the statement under the hero */
+/* Hallmark · reworded every em dash in copy, the title and the form messages to a comma, colon or full stop · 19 names the dash */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./chrome.css");
 
-  /* ---- Header ---- */
-  header{
-    padding:26px 0;
-  }
-  header .wrap{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:6px 20px;
-  }
-  /* There is no logo yet: the design system sets the name in the type. */
-  .wordmark{
-    font-family:var(--font-display);
-    font-size:22px;
-    font-weight:600;
-    letter-spacing:-0.01em;
-    color:var(--text-primary);
-    text-decoration:none;
-  }
-  .tagline-small{
-    font-size:13px;
-    color:var(--text-secondary);
-  }
+/* ---- Chrome ---- */
+.cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
-  /* ---- Hero ---- */
-  .hero{
-    padding:76px 0 96px;
-    text-align:center;
-  }
-  .hero h1{
-    font-size:clamp(34px, 5.4vw, 56px);
-    line-height:1.12;
-    letter-spacing:-0.02em;
-    max-width:880px;
-    margin:0 auto 26px;
-  }
-  .hero .lede{
-    max-width:520px;
-    margin:0 auto 40px;
-    font-size:18px;
-    color:var(--text-secondary);
-  }
-  /* The noun in the headline is typed and retyped through three words, so the
-     sentence can name all three places without reading as a list. */
-  .swap{
-    position:relative;
-    display:inline-block;
-    white-space:nowrap;
-  }
-  /* The width-holder: the widest of the three words, rendered invisibly but
-     still taking up its space. It is the whole fix — nothing to the right of
-     the word moves as letters are typed and deleted, because the box they are
-     typed into never changes size. visibility:hidden rather than opacity:0 so
-     it stays out of the accessibility tree as well as out of sight. Holding the
-     slot open this way rather than measuring in JS means it tracks the clamped
-     font size, every breakpoint, and the moment Space Grotesk finishes loading,
-     for free. It holds "messages" rather than "memories": both are eight
-     letters, but in Space Grotesk s, a and g are wider than o, r and i, and that
-     outweighs the second m. */
-  .swap-slot{ visibility:hidden; }
-  /* The live text laid over the slot. Absolute inside the inline-block, whose
-     own height is one line box of the same font at the same size, so top:0 puts
-     this baseline exactly where the slot's already is — no drift against the
-     rest of the sentence. Being out of flow also makes the slot's width a floor
-     rather than a limit: if a word renders a few pixels wider than the slot it
-     simply overhangs into the following word-space and nothing reflows, so the
-     slot only has to be approximately the widest. */
-  .swap-live{
-    position:absolute;
-    left:0;
-    top:0;
-  }
-  .swap-word{ color:var(--accent); }
-  .swap-caret{
-    display:inline-block;
-    width:2px;
-    height:0.78em;
-    margin-left:2px;
-    vertical-align:-0.06em;
-    background:var(--accent);
-    animation:swap-caret-blink 1s step-end infinite;
-  }
-  @keyframes swap-caret-blink{ 50%{ opacity:0; } }
-  /* The same word again, off-screen the way .decoy is, and the only one of the
-     two that assistive tech reads: a screen reader landing on the heading
-     mid-erase would otherwise announce "Your memo are scattered across three
-     apps." display:none and visibility:hidden would both drop it out of the
-     accessibility tree, which is the whole point of it. */
-  .swap-label{
-    position:absolute;
-    left:-9999px;
-    width:1px;
-    height:1px;
-    opacity:0;
-  }
-  .cta-row{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:16px;
-  }
-  .waitlist-form{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-  /* display:flex above beats the browser's own [hidden] rule, so retiring the
-     form on success needs saying explicitly or it stays on screen. */
-  .waitlist-form[hidden]{ display:none; }
-  .waitlist-form input[type=email]{
-    font-family:inherit;
-    font-size:15px;
-    height:48px;
-    padding:0 16px;
-    border:1px solid var(--border-strong);
-    border-radius:var(--radius-md);
-    background:var(--surface);
-    color:var(--text-primary);
-    width:280px;
-    max-width:100%;
-    transition:border-color 0.12s ease, box-shadow 0.12s ease;
-  }
-  .waitlist-form input[type=email]::placeholder{ color:var(--text-secondary); }
-  /* The system's focus glow alone (accent-soft) is too faint to find the field
-     by; the accent border carries the contrast and the glow sits around it. */
-  .waitlist-form input[type=email]:focus{
-    outline:none;
-    border-color:var(--accent);
-    box-shadow:0 0 0 3px var(--accent-soft);
-  }
-  .btn{
-    font-family:inherit;
-    font-size:15px;
-    font-weight:500;
-    height:48px;
-    padding:0 24px;
-    border-radius:var(--radius-md);
-    border:none;
-    background:var(--accent);
-    color:var(--accent-contrast);
-    cursor:pointer;
-    transition:background 0.12s ease;
-  }
-  .btn:hover{ background:var(--accent-hover); }
-  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .cta-note{
-    font-size:13px;
-    font-weight:500;
-    color:var(--accent);
-    background:var(--accent-soft);
-    border-radius:var(--radius-full);
-    padding:3px 12px;
-  }
-  .form-status{
-    font-size:14px;
-    color:var(--text-primary);
-    min-height:20px;
-  }
-  .btn[aria-disabled=true]{ opacity:0.6; cursor:default; }
-  .btn[aria-disabled=true]:hover{ background:var(--accent); }
-  .form-status:focus{ outline:none; }
-  /* The widget is invisible, but its container is still a flex item and would
-     add a second gap between the field and the button. While there is no iframe
-     to show, take it out of flow; if the widget mode is ever switched to Managed
-     an iframe appears, this rule stops matching, and the checkbox lays out
-     normally. Browsers without :has() just get a slightly wider gap. */
-  .waitlist-form .turnstile:not(:has(iframe)){
-    position:absolute;
-    width:0;
-    height:0;
-    overflow:hidden;
-  }
-  /* Honeypot: off-screen rather than display:none, which bots look for. */
-  .decoy{
-    position:absolute;
-    left:-9999px;
-    width:1px;
-    height:1px;
-    opacity:0;
-    pointer-events:none;
-  }
+/* ---- Hero: the head above, the On this day screen across the width ---- */
+.hero { padding-block: var(--space-lg); }
+.hero__grid { min-height: calc(100svh - 80px - var(--space-lg) - var(--space-lg)); align-content: center; row-gap: var(--space-lg); }
+.hero h1 { grid-column: 1 / span 10; max-width: 18ch; line-height: 1; }
+.hero__lede { grid-column: 1 / span 5; align-self: end; color: var(--color-ink-2); }
+.hero .cta-row { grid-column: 7 / span 6; align-self: end; }
+.otd { grid-column: 1 / -1; margin: var(--space-xs) 0 0; padding: var(--space-lg); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--space-md); }
+.otd[data-slot] { background: var(--color-paper-2); }
+.otd__bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+.otd__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.01em; }
+.otd__date { font-size: var(--text-sm); color: var(--color-ink-2); }
+.otd__entries { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto; gap: var(--space-md); }
+.post--lead { grid-row: span 2; }
 
-  /* ---- Section shared ---- */
-  section{ padding:88px 0; }
-  .eyebrow-line{
-    font-size:13px;
-    font-weight:500;
-    color:var(--accent);
-    margin-bottom:10px;
-  }
-  .section-head{
-    max-width:600px;
-    margin-bottom:52px;
-  }
-  .section-head h2{
-    font-size:clamp(26px, 3.6vw, 36px);
-    margin:0 0 14px;
-    line-height:1.2;
-  }
-  .section-head p{
-    color:var(--text-secondary);
-    font-size:17px;
-    max-width:480px;
-  }
+/* A post and its replies, as the app draws them (Revery design system,
+   Option 1: Zilla Slab memory text, Space Grotesk labels, warm tag and
+   reaction chips, replies on the soft accent). */
+.post { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-raised); }
+.post__head { display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink-2); }
+.post__head b { font-weight: 500; color: var(--color-accent); }
+.post__when { margin-left: auto; font-family: var(--font-body); font-weight: 400; white-space: nowrap; }
+.post__head > span:nth-child(2) { white-space: nowrap; }
+.avatars { display: inline-flex; }
+.avatars .avatar + .avatar { margin-left: calc(-1 * var(--space-xs)); }
+.avatar { flex-shrink: 0; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-raised); font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); }
+.avatar--you { background: var(--color-accent); color: var(--color-accent-ink); }
+.post__names { font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); color: var(--color-ink-2); }
+.post__names b { font-weight: 500; color: var(--color-accent); }
+.post__text { font-family: var(--font-outlier); font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink); max-width: 34ch; }
+.post--lead .post__text { font-size: var(--text-xl); line-height: 1.35; }
+.tag, .react, .react-add, .reply-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 2.25rem; border-radius: var(--radius-pill); background: var(--color-warm-fill); box-shadow: inset 0 0 0 1px var(--color-warm-edge); color: var(--color-warm-text); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); }
+.tag, .react { align-self: flex-start; padding: 0 var(--space-sm); }
+.react-add, .reply-btn { width: 2.25rem; background: transparent; }
+.tag svg, .react svg, .react-add svg, .reply-btn svg { width: 1.125rem; height: 1.125rem; color: var(--color-warm-icon); flex-shrink: 0; }
+.post__foot { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.post__replies { margin-left: auto; font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
+.reply { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-accent-soft); }
+.reply__head { display: flex; align-items: center; gap: var(--space-xs); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
+.reply__head span:last-child { color: var(--color-ink-2); font-weight: 400; }
+.reply .avatar { width: 1.75rem; height: 1.75rem; box-shadow: none; background: var(--color-raised); }
+.reply__text { font-family: var(--font-outlier); font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink); }
 
-  /* ---- Cards: the system's one card shape ---- */
-  .card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius-xl);
-    box-shadow:var(--shadow-card);
-  }
+/* ---- The waitlist form, used twice ---- */
+.cta-row { display: flex; flex-direction: column; gap: var(--space-xs); }
+.waitlist-form { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+/* display:flex above beats the browser's own [hidden] rule; base.css restates it. */
+.waitlist-form input[type=email] { flex: 1 1 15rem; min-width: 0; height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); outline: 2px solid transparent; outline-offset: -2px; }
+.waitlist-form input[type=email]::placeholder { color: var(--color-ink-2); }
+.waitlist-form input[type=email]:hover { border-color: var(--color-ink); }
+.waitlist-form input[type=email]:focus-visible { outline-color: var(--color-focus); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-input); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled=true] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-disabled=true]:hover { background: var(--color-accent); }
+.form-status { min-height: 1lh; font-size: var(--text-sm); color: var(--color-ink); }
+.form-status:focus { outline: none; }
+/* The Turnstile widget is invisible, but its container is still a flex item and
+   would add a second gap. While there is no iframe, take it out of flow. */
+.waitlist-form .turnstile:not(:has(iframe)) { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Honeypot: off-screen rather than display:none, which bots look for. */
+.decoy { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-  /* ---- What it is: two column ---- */
-  .split{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-  }
-  .split-col{
-    padding:36px 32px;
-  }
-  .split-col .kicker{
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:22px;
-    margin:0 0 10px;
-  }
-  .split-col p{
-    color:var(--text-secondary);
-    font-size:15.5px;
-    margin:0;
-  }
+/* ---- The statement: the problem, with the word that types ---- */
+.scattered { padding-block: var(--section-gap-s); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.statement { grid-column: 1 / span 11; font-family: var(--font-display); font-weight: 600; font-size: var(--text-display-s); line-height: 1.08; letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; max-width: 26ch; overflow-wrap: break-word; min-width: 0; }
+/* The noun is retyped through three words, once, so the sentence names all three
+   places without reading as a list. It types into a slot held open at the width
+   of the widest word ("messages" in Space Grotesk), so nothing after it moves. */
+.swap { position: relative; display: inline-block; white-space: nowrap; }
+.swap-slot { visibility: hidden; }
+.swap-live { position: absolute; left: 0; top: 0; }
+.swap-caret { display: none; width: 3px; height: 0.78em; margin-left: var(--space-3xs); vertical-align: -0.06em; background: var(--color-accent); }
+.swap.is-typing .swap-caret { display: inline-block; }
+/* Read by assistive tech instead of the live word, which may be half-typed. */
+.swap-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* ---- How it works ---- */
-  .steps{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:44px;
-  }
-  .step-num{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:32px;
-    height:32px;
-    margin-bottom:16px;
-    border-radius:var(--radius-full);
-    background:var(--accent-soft);
-    color:var(--accent);
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:15px;
-  }
-  .step h3{
-    font-size:20px;
-    margin:0 0 10px;
-  }
-  .step p{
-    color:var(--text-secondary);
-    font-size:15px;
-    margin:0;
-  }
+/* ---- Private and shared: one entry, switched ---- */
+.modes { padding-block: var(--section-gap); }
+.modes__head { grid-column: 1 / span 5; align-self: center; display: flex; flex-direction: column; gap: var(--space-lg); }
+.modes__head h2 { font-size: var(--text-section); }
+.modes__head .lead { color: var(--color-ink-2); }
+.modes__switch { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: var(--space-lg); }
+.seg { display: inline-flex; align-self: flex-start; gap: var(--space-3xs); padding: var(--space-3xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.seg button { min-height: 44px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font-size: var(--text-md); font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.seg button:hover { color: var(--color-ink); }
+.seg button:active { transform: translateY(1px); }
+.seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.seg button:disabled { opacity: 0.55; cursor: not-allowed; }
+.seg button[aria-selected=true] { background: var(--color-raised); color: var(--color-ink); box-shadow: var(--shadow-card); }
+html:not(.js) .seg { display: none; }
+.mode { display: flex; flex-direction: column; gap: var(--space-lg); }
+html:not(.js) .mode + .mode { margin-top: var(--space-xl); }
+.mode__shot { margin: 0; min-height: 21rem; padding: var(--space-xl); border-radius: var(--radius-card); display: flex; flex-direction: column; justify-content: center; }
+.mode__shot[data-slot] { background: var(--color-paper-2); }
+.mode__shot .post__text { font-size: var(--text-xl); line-height: 1.35; }
+.mode__copy { color: var(--color-ink-2); max-width: 52ch; }
+.mode__copy b { color: var(--color-ink); font-weight: 600; }
 
-  /* ---- Trust ---- */
-  .trust{
-    background:var(--surface-muted);
-    border-radius:var(--radius-xl);
-    padding:56px 48px;
-    display:grid;
-    grid-template-columns:1.1fr 1fr;
-    gap:48px;
-    align-items:center;
-  }
-  .trust h2{
-    font-size:clamp(24px,3.2vw,32px);
-    margin:0 0 16px;
-    line-height:1.2;
-  }
-  .trust p{
-    color:var(--text-secondary);
-    font-size:16px;
-    margin:0 0 12px;
-  }
-  .trust-list{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:flex;
-    flex-direction:column;
-    gap:22px;
-  }
-  .trust-list li{
-    padding-left:22px;
-    position:relative;
-    font-size:15px;
-    color:var(--text-secondary);
-  }
-  .trust-list li::before{
-    content:'';
-    position:absolute;
-    left:0;
-    top:8px;
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:var(--accent);
-  }
-  .trust-list strong{ display:block; font-size:16px; font-weight:600; color:var(--text-primary); margin-bottom:3px; }
+/* ---- Three habits, as a bento ---- */
+.habits { padding-block: var(--section-gap-s) var(--section-gap); }
+.habits h2 { margin-bottom: var(--space-2xl); }
+.bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(18rem, auto); gap: var(--gap-columns); counter-reset: habit; }
+.tile { counter-increment: habit; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.tile h3::before { content: counter(habit); margin-right: var(--space-sm); color: var(--color-accent); }
+.tile p { color: var(--color-ink-2); max-width: 46ch; }
+.tile--capture { grid-column: 1 / span 7; }
+.tile--organize { grid-column: 8 / span 5; grid-row: span 2; }
+.tile--look { grid-column: 1 / span 7; justify-content: flex-end; }
+.tile--look p { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -0.015em; color: var(--color-ink); max-width: 30ch; }
+.mini { margin: auto 0 0; padding-top: var(--space-lg); border-radius: var(--radius-input); }
+.mini[data-slot] { background: transparent; }
+.compose { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-input); background: var(--color-raised); }
+.compose__text { font-family: var(--font-outlier); font-size: var(--text-xl); line-height: 1.35; color: var(--color-ink); }
+.compose__people { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent); font-weight: 600; }
+.chip--add { background: transparent; color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule-2); font-weight: 400; }
+.cal { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-input); background: var(--color-raised); }
+.cal__bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); }
+.cal__month { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); }
+.cal__views { display: flex; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+.cal__views .on { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2xs); text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+.cal__grid .dow { color: var(--color-ink-2); padding-bottom: var(--space-2xs); }
+.cal__grid .d { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-pill); color: var(--color-ink); }
+.cal__grid .private { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.cal__grid .shared { background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+.cal__filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--text-sm); }
+.cal__filter span { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--space-sm); border-radius: var(--radius-pill); color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
+.cal__filter .on { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
 
-  /* ---- Who it's for ---- */
-  .personas{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-  }
-  .persona{
-    padding:30px 28px;
-  }
-  .persona .display{
-    font-size:19px;
-    display:block;
-    margin-bottom:8px;
-  }
-  .persona p{
-    font-size:14.5px;
-    color:var(--text-secondary);
-    margin:0;
-  }
+/* ---- Trust, on the dark band ---- */
+.trust { padding-block: var(--section-gap-s); background: var(--color-band); color: var(--color-band-ink); }
+.trust__head { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-lg); }
+.trust h2 { color: var(--color-band-ink); font-size: var(--text-section); }
+.trust__head p { color: var(--color-band-muted); font-size: var(--text-lead); line-height: 1.45; }
+.trust-list { grid-column: 7 / span 6; margin: 0; display: flex; flex-direction: column; }
+.trust-list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-band-rule); }
+.trust-list > div:last-child { border-bottom: var(--rule-hair) solid var(--color-band-rule); }
+.trust-list dt { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-band-accent); }
+.trust-list dd { margin: 0; color: var(--color-band-ink); }
 
-  /* ---- Final CTA ---- */
-  .final-cta{
-    text-align:center;
-    padding:100px 0 90px;
-  }
-  .final-cta h2{
-    font-size:clamp(28px, 4.6vw, 44px);
-    letter-spacing:-0.02em;
-    max-width:640px;
-    margin:0 auto 30px;
-    line-height:1.18;
-  }
+/* ---- Who it is for ---- */
+.who { padding-block: var(--section-gap); }
+.who h2 { margin-bottom: var(--space-2xl); }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.people li { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-ink); }
+.people h3 { font-size: var(--text-2xl); }
+.people p { color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; max-width: 30ch; }
 
-  /* ---- Footer ---- */
-  footer{
-    border-top:1px solid var(--border);
-    padding:34px 0;
-  }
-  footer .wrap{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:14px;
-  }
-  footer .fine{
-    font-size:13px;
-    color:var(--text-secondary);
-  }
-  footer .fine .wordmark{
-    font-size:17px;
-    margin-right:8px;
-  }
-  .footer-links{
-    display:flex;
-    gap:22px;
-    list-style:none;
-    padding:0;
-    margin:0;
-  }
-  .footer-links a{
-    font-size:13px;
-    color:var(--text-secondary);
-    text-decoration:none;
-  }
-  .footer-links a:hover{ color:var(--accent); text-decoration:underline; }
+/* ---- The close ---- */
+.final-cta { padding-block: var(--section-gap-s); background: var(--color-paper-2); color: var(--color-ink); }
+.final-cta h2 { grid-column: 1 / span 6; font-size: var(--text-section); }
+.final-cta .cta-row { grid-column: 8 / span 5; align-self: end; }
 
-  @media (max-width:760px){
-    .split{ grid-template-columns:1fr; }
-    .steps{ grid-template-columns:1fr; gap:34px; }
-    .trust{ grid-template-columns:1fr; padding:40px 26px; }
-    .personas{ grid-template-columns:1fr; }
-    section{ padding:64px 0; }
-    .hero{ padding:48px 0 72px; }
-  }
 
-  @media (max-width:480px){
-    .wrap{ padding:0 20px; }
-    .waitlist-form{ width:100%; }
-    .waitlist-form input[type=email], .waitlist-form .btn{ width:100%; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    /* The script below bails out under the same query, so nothing ever types.
-       With no typing there is no reflow to prevent, so drop the caret and let
-       the word sit in the sentence at its own natural width — otherwise it
-       keeps a permanently held-open slot and a dead gap before "are". */
-    .swap-caret{ display:none; }
-    .swap-slot{ display:none; }
-    .swap-live{ position:static; }
-  }
+@media (max-width: 60rem) {
+  .hero__grid { min-height: 0; grid-template-rows: none; }
+  .hero h1, .hero__lede, .hero .cta-row, .modes__head, .modes__switch, .trust__head, .trust-list, .final-cta h2, .final-cta .cta-row, .statement { grid-column: 1 / -1; }
+  .otd__entries { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .post--lead { grid-column: 1 / -1; grid-row: auto; }
+  .modes__switch, .trust-list, .final-cta .cta-row { margin-top: var(--space-xl); }
+  .tile--capture, .tile--organize, .tile--look { grid-column: 1 / -1; grid-row: auto; }
+  .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .otd { padding: var(--space-md); }
+  .otd__entries { grid-template-columns: minmax(0, 1fr); }
+  .mode__shot { padding: var(--space-md); min-height: 0; }
+  .tile { padding: var(--space-lg); }
+  .trust-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .waitlist-form .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .seg button { transition: none; }
+  .btn:active, .seg button:active { transform: none; }
+  /* The script bails out under the same query, so nothing types: let the word
+     sit at its own width rather than in a slot held open for "messages". */
+  .swap-caret, .swap-slot { display: none; }
+  .swap-live { position: static; }
+}
 </style>
 </head>
 <body>
+  <!-- Tabler icons, as the app uses them. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M6.98 3.03a5.5 5.5 0 0 1 5.03 2.08a5.5 5.5 0 0 1 8.2 7.3l-.15.17l-7.5 7.43a.75.75 0 0 1-.96.08l-.1-.08l-7.5-7.43A5.5 5.5 0 0 1 6.98 3.03z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4-4l4-4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></symbol>
+    <symbol id="i-poem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l8.385-8.415a2.1 2.1 0 0 0-2.97-2.97l-8.415 8.385v3h3z"/><path d="M16 5l3 3"/><path d="M9 7.07a7 7 0 0 0 1 13.93a7 7 0 0 0 6.929-6"/></symbol>
+  </svg>
 
-  <header>
-    <div class="wrap">
-      <a class="wordmark" href="/">revery</a>
-      <div class="tagline-small">your moments&nbsp;|&nbsp;your people&nbsp;|&nbsp;your days</div>
+  <header class="nav">
+    <div class="container">
+      <a class="wordmark" href="/" aria-label="revery, home">revery</a>
+      <p class="nav__note">Coming soon</p>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1>Your <span class="swap"><span class="swap-label">memories</span><span class="swap-slot" aria-hidden="true">messages</span><span class="swap-live" aria-hidden="true"><span class="swap-word" data-swap="memories,photos,messages">memories</span><span class="swap-caret"></span></span></span> are scattered across three apps.<br>Nobody ever looks back at them.</h1>
-        <p class="lede">revery is a private space for couples, families, and close friend groups to actually capture life together — and come back to it.</p>
-
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container cols hero__grid">
+        <h1 id="hero-title">Your memories, handed back on this day.</h1>
+        <p class="lead hero__lede">A private space where couples, families and close friends capture life together.</p>
         <div class="cta-row">
           <form class="waitlist-form" id="waitlist">
             <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" aria-describedby="waitlist-status" autocomplete="email" spellcheck="false">
@@ -508,99 +242,151 @@
             <button type="submit" class="btn">Notify me at launch</button>
           </form>
           <div class="form-status" id="waitlist-status" role="status" aria-live="polite" tabindex="-1"></div>
-          <div class="cta-note">Coming soon</div>
         </div>
+
+        <figure class="otd" data-slot="hero" data-kind="product" data-alt="The On this day screen in revery: entries from one, three and five years ago today">
+          <div class="otd__bar">
+            <p class="otd__title">On this day</p>
+            <time class="otd__date" data-today></time>
+          </div>
+          <div class="otd__entries">
+            <article class="post post--lead">
+              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">S</span></span><span>In <b>Home</b></span><span class="post__when">A year ago</span></p>
+              <p class="post__names"><b>You</b> and <b>Sam</b></p>
+              <p class="post__text">First night in the new flat. Takeaway on the floor, no furniture yet.</p>
+              <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>2</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="post__replies">1 reply</span><span class="reply-btn" aria-hidden="true"><svg><use href="#i-reply"/></svg></span></p>
+              <div class="reply">
+                <p class="reply__head"><span class="avatar" aria-hidden="true">S</span><span>Sam</span><span>a year ago</span></p>
+                <p class="reply__text">Best dinner we’ve had here, honestly.</p>
+              </div>
+            </article>
+            <article class="post">
+              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span></span><span><b>You</b></span><span class="post__when">Three years ago</span></p>
+              <p class="post__text">Told Mum about the new job. She cried before I finished.</p>
+            </article>
+            <article class="post">
+              <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">J</span><span class="avatar">R</span></span><span>In <b>Lake crew</b></span><span class="post__when">Five years ago</span></p>
+              <p class="post__text">Lake swim at seven. Five of us, one towel.</p>
+              <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>4</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></p>
+            </article>
+          </div>
+        </figure>
       </div>
     </section>
 
-    <section id="what">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow-line">What it is</div>
+    <section class="scattered" aria-label="Where memories end up">
+      <div class="container cols">
+        <p class="statement">Your <span class="swap"><span class="swap-label">memories</span><span class="swap-slot" aria-hidden="true">messages</span><span class="swap-live" aria-hidden="true"><span class="swap-word" data-swap="memories,photos,messages">memories</span><span class="swap-caret"></span></span></span> are scattered across three apps. Nobody ever looks back at them.</p>
+      </div>
+    </section>
+
+    <section id="what" class="modes">
+      <div class="container cols">
+        <div class="modes__head">
           <h2>Not a diary. Not a group chat. Somewhere warmer, in between.</h2>
-          <p>Every entry in revery is one of two things — and you choose which, every time.</p>
+          <p class="lead">Every entry in revery is one of two things, and you choose which, every time.</p>
         </div>
-        <div class="split">
-          <div class="split-col card">
-            <div class="kicker">Solo</div>
-            <p>Private, for your eyes only. The thoughts you're still working out, the moment you want to remember exactly as it felt — nobody sees it unless you decide to.</p>
+        <div class="modes__switch" data-switch>
+          <div class="seg" role="tablist" aria-label="Kind of entry">
+            <button type="button" role="tab" id="tab-private" aria-selected="true" aria-controls="panel-private">Private</button>
+            <button type="button" role="tab" id="tab-shared" aria-selected="false" aria-controls="panel-shared" tabindex="-1">Shared</button>
           </div>
-          <div class="split-col card">
-            <div class="kicker">Shared</div>
-            <p>Written together. Invite the people who were there, and everyone can add their own side of the same memory — so it's never just one person's version.</p>
+          <div class="mode" role="tabpanel" id="panel-private" aria-labelledby="tab-private">
+            <figure class="mode__shot" data-slot="private" data-kind="product" data-alt="A private entry in revery, visible only to its writer">
+              <article class="post">
+                <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span></span><span><b>You</b></span><span class="post__when">Only you</span></p>
+                <span class="tag"><svg aria-hidden="true"><use href="#i-poem"/></svg>Poem</span>
+                <p class="post__text">Still not sure about the move.<br>Writing it down<br>so I remember how this felt.</p>
+              </article>
+            </figure>
+            <p class="mode__copy"><b>Private.</b> For your eyes only. The thoughts you’re still working out, the moment you want to remember exactly as it felt: nobody sees it unless you decide to.</p>
+          </div>
+          <div class="mode" role="tabpanel" id="panel-shared" aria-labelledby="tab-shared">
+            <figure class="mode__shot" data-slot="shared" data-kind="product" data-alt="A shared entry in revery, with two people adding their side">
+              <article class="post">
+                <p class="post__head"><span class="avatars" aria-hidden="true"><span class="avatar avatar--you">Y</span><span class="avatar">M</span><span class="avatar">D</span></span><span>In <b>Family</b></span><span class="post__when">Sunday</span></p>
+                <p class="post__names"><b>You</b>, <b>Mum</b> and <b>Dad</b></p>
+                <p class="post__text">Her first steps, across the kitchen, straight into the dog.</p>
+                <p class="post__foot"><span class="react"><svg aria-hidden="true"><use href="#i-heart"/></svg>3</span><span class="react-add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="post__replies">1 reply</span><span class="reply-btn" aria-hidden="true"><svg><use href="#i-reply"/></svg></span></p>
+                <div class="reply">
+                  <p class="reply__head"><span class="avatar" aria-hidden="true">M</span><span>Mum</span><span>Sunday</span></p>
+                  <p class="reply__text">I was on the phone and heard the cheer.</p>
+                </div>
+              </article>
+            </figure>
+            <p class="mode__copy"><b>Shared.</b> Written together. Invite the people who were there, and everyone can add their own side of the same memory, so it’s never just one person’s version.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow-line">How it works</div>
-          <h2>Three small habits, one shared history.</h2>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num" aria-hidden="true">1</div>
+    <section id="how" class="habits">
+      <div class="container">
+        <h2>Three small habits, one shared history.</h2>
+        <ol class="bento">
+          <li class="tile tile--capture">
             <h3>Capture</h3>
             <p>Write a moment alone, or bring in the people who were part of it. Takes less time than opening your camera roll.</p>
-          </div>
-          <div class="step">
-            <div class="step-num" aria-hidden="true">2</div>
+            <figure class="mini" data-slot="capture" data-kind="product" data-alt="Writing a new entry in revery and adding the people who were there" aria-hidden="true">
+              <div class="compose">
+                <p class="compose__text">First strawberries from the garden this year.</p>
+                <p class="compose__people">Who was there? <span class="chip">Sam</span><span class="chip">Mum</span><span class="chip chip--add">Add someone</span></p>
+              </div>
+            </figure>
+          </li>
+          <li class="tile tile--organize">
             <h3>Organize</h3>
-            <p>See your memories however makes sense — scroll through them in a feed, or lay them across the year on a calendar. Filter to just yours, just shared, or everything at once.</p>
-          </div>
-          <div class="step">
-            <div class="step-num" aria-hidden="true">3</div>
+            <p>See your memories however makes sense: scroll through them in a feed, or lay them across the year on a calendar. Filter to just yours, just shared, or everything at once.</p>
+            <figure class="mini" data-slot="calendar" data-kind="product" data-alt="revery’s calendar view of a month, private and shared entries marked" aria-hidden="true">
+              <div class="cal">
+                <div class="cal__bar"><p class="cal__month">June</p><p class="cal__views"><span>Feed</span><span class="on">Calendar</span></p></div>
+                <div class="cal__grid">
+                  <span class="dow">Mo</span><span class="dow">Tu</span><span class="dow">We</span><span class="dow">Th</span><span class="dow">Fr</span><span class="dow">Sa</span><span class="dow">Su</span>
+                  <span class="d">1</span><span class="d">2</span><span class="d shared">3</span><span class="d">4</span><span class="d">5</span><span class="d private">6</span><span class="d shared">7</span>
+                  <span class="d">8</span><span class="d">9</span><span class="d">10</span><span class="d private">11</span><span class="d">12</span><span class="d">13</span><span class="d shared">14</span>
+                  <span class="d">15</span><span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d private">19</span><span class="d shared">20</span><span class="d shared">21</span>
+                  <span class="d">22</span><span class="d">23</span><span class="d private">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d shared">28</span>
+                  <span class="d">29</span><span class="d">30</span>
+                </div>
+                <p class="cal__filter"><span>Just yours</span><span>Just shared</span><span class="on">Everything</span></p>
+              </div>
+            </figure>
+          </li>
+          <li class="tile tile--look">
             <h3>Look back, together</h3>
-            <p>The point isn't just writing it down. revery hands back what you wrote a year ago, or five, on this day — so you open it again, together.</p>
-          </div>
-        </div>
+            <p>The point isn’t just writing it down. revery hands back what you wrote a year ago, or five, on this day, so you open it again, together.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="trust">
-      <div class="wrap">
-        <div class="trust">
-          <div>
-            <div class="eyebrow-line">Trust</div>
-            <h2>Your memories are yours. We built it that way on purpose.</h2>
-            <p>revery is designed so the people you didn't invite in — including us — simply can't read what you write.</p>
-          </div>
-          <ul class="trust-list">
-            <li><strong>End-to-end encrypted</strong>Your entries and photos are encrypted on your device before they ever leave it. revery can't read them, and neither can anyone else.</li>
-            <li><strong>On-device safety checks</strong>Content moderation happens locally on your phone, not on a server somewhere reading your memories.</li>
-            <li><strong>You control access</strong>Nothing is shared until you invite someone, and you can change your mind at any time.</li>
-          </ul>
+    <section id="trust" class="trust">
+      <div class="container cols">
+        <div class="trust__head">
+          <h2>Your memories are yours. We built it that way on purpose.</h2>
+          <p>revery is designed so the people you didn’t invite in (including us) simply can’t read what you write.</p>
         </div>
+        <dl class="trust-list">
+          <div><dt>End-to-end encrypted</dt><dd>Your entries and photos are encrypted on your device before they ever leave it. revery can’t read them, and neither can anyone else.</dd></div>
+          <div><dt>On-device safety checks</dt><dd>Content moderation happens locally on your phone, not on a server somewhere reading your memories.</dd></div>
+          <div><dt>You control access</dt><dd>Nothing is shared until you invite someone, and you can change your mind at any time.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="who">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow-line">Who it's for</div>
-          <h2>Built for the people who matter most.</h2>
-        </div>
-        <div class="personas">
-          <div class="persona card">
-            <span class="display">New parents</span>
-            <p>The days blur together fast. Catch the small stuff before it disappears.</p>
-          </div>
-          <div class="persona card">
-            <span class="display">Couples</span>
-            <p>More than a camera roll — a running record of your life together, in both your words.</p>
-          </div>
-          <div class="persona card">
-            <span class="display">Friend groups</span>
-            <p>Keep the good stuff somewhere it won't scroll away into a group chat.</p>
-          </div>
-        </div>
+    <section id="who" class="who">
+      <div class="container">
+        <h2>Built for the people who matter most.</h2>
+        <ul class="people">
+          <li><h3>New parents</h3><p>The days blur together fast. Catch the small stuff before it disappears.</p></li>
+          <li><h3>Couples</h3><p>More than a camera roll: a running record of your life together, in both your words.</p></li>
+          <li><h3>Friend groups</h3><p>Keep the good stuff somewhere it won’t scroll away into a group chat.</p></li>
+        </ul>
       </div>
     </section>
 
     <section class="final-cta">
-      <div class="wrap">
+      <div class="container cols">
         <h2>Start keeping the moments worth remembering.</h2>
         <div class="cta-row">
           <form class="waitlist-form" id="waitlist-final">
@@ -616,57 +402,93 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="fine"><span class="wordmark">revery</span>Mad Becks Creative</div>
-      <ul class="footer-links">
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="mailto:support@revery.club">Contact</a></li>
-      </ul>
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__line">your moments, your people, your days.</p>
+      <div class="footer__base">
+        <p><a class="wordmark" href="/" aria-label="revery, home">revery</a>Mad Becks Creative</p>
+        <ul class="footer-links">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="mailto:support@revery.club">Contact</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
 <script>
-  // The noun is typed and retyped through three words, so the sentence can name
-  // all three places without reading as a list. It types into a slot held open
-  // at the width of the longest word (see .swap-slot), so nothing to the right
-  // of it moves: an earlier version let the sentence reflow on every keystroke,
-  // and it was that sliding — not the typing — that read as restless.
+  // Today's date on the On this day screen. Without script the bar reads
+  // "On this day" alone, which is still true.
+  document.querySelectorAll('[data-today]').forEach(function (el) {
+    const d = new Date();
+    el.dateTime = d.toISOString().slice(0, 10);
+    el.textContent = d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  });
+
+  // Private and shared: a tab pair. Without script both panels show in order.
+  document.querySelectorAll('[data-switch]').forEach(function (root) {
+    const tabs = Array.from(root.querySelectorAll('[role=tab]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+    select(tabs[0], false);
+  });
+
+  // The noun is retyped through the three places once, when the statement comes
+  // into view, and comes to rest on "memories": about four seconds, then still.
+  // It types into the held-open slot (see .swap-slot), so nothing after it moves.
   (function () {
     const word = document.querySelector('[data-swap]');
-    if (!word) return;
+    if (!word || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const words = word.dataset.swap.split(',');
-    const HOLD = 2800;  // reading pause on a finished word
-    const ERASE = 55;   // per character, deleting
-    const PAUSE = 500;  // beat on the empty slot, before the next word
-    const TYPE = 120;   // per character, typing
-
-    let i = 0, n = words[0].length, erasing = true;
+    const box = word.closest('.swap');
+    const first = word.dataset.swap.split(',');
+    const words = first.slice(1).concat(first[0]); // photos, messages, memories
+    const HOLD = 800, ERASE = 30, PAUSE = 200, TYPE = 65;
+    let i = 0, n = word.textContent.length, erasing = true;
 
     function tick() {
       if (erasing) {
-        word.textContent = words[i].slice(0, --n);
+        word.textContent = word.textContent.slice(0, --n);
         if (n > 0) return setTimeout(tick, ERASE);
         erasing = false;
-        i = (i + 1) % words.length;
         return setTimeout(tick, PAUSE);
       }
       word.textContent = words[i].slice(0, ++n);
       if (n < words[i].length) return setTimeout(tick, TYPE);
+      if (++i === words.length) { box.classList.remove('is-typing'); return; }
       erasing = true;
       setTimeout(tick, HOLD);
     }
 
-    setTimeout(tick, HOLD);
+    const io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      box.classList.add('is-typing');
+      setTimeout(tick, 600);
+    }, { threshold: 0.6 });
+    io.observe(word);
   })();
 </script>
 
 <script>
-  // Posts to the Pages Function in functions/api/waitlist.js — same origin, so
-  // the relative path works on revery.club, the pages.dev host and previews alike.
+  // Posts to the Pages Function in functions/api/waitlist.js (same origin, so
+  // the relative path works on revery.club, the pages.dev host and previews alike).
   const WAITLIST_ENDPOINT = '/api/waitlist';
   const TURNSTILE_SITEKEY = '0x4AAAAAAE8tK2_JeXg6lsEC';
   const CONTACT_EMAIL = 'support@revery.club';
@@ -688,7 +510,7 @@
     let inFlight = false;
 
     // A Turnstile token is single use and expires after five minutes, so any
-    // failed attempt must get a fresh one — otherwise the retry sends the same
+    // failed attempt must get a fresh one; otherwise the retry sends the same
     // dead token, fails identically, and reads as a broken site.
     function resetChallenge() {
       if (window.turnstile && widget && widget.dataset.widgetId) {
@@ -710,7 +532,7 @@
       if (inFlight) return;
 
       if (navigator.onLine === false) {
-        status.textContent = "You appear to be offline — try again once you're reconnected.";
+        status.textContent = 'You appear to be offline. Try again once you’re reconnected.';
         return;
       }
 
@@ -725,7 +547,7 @@
         });
 
         if (res.status === 400) {
-          status.textContent = 'That email address does not look right — check it and try again.';
+          status.textContent = 'That email address does not look right. Check it and try again.';
           lock(false);
           resetChallenge();
           form.email.focus();
@@ -734,8 +556,8 @@
         if (res.status === 403 || res.status === 503) {
           // The check runs silently, so a blocked person has nothing to click.
           // Give them the address that is already in the footer.
-          status.textContent = "We couldn't verify your browser. Email " + CONTACT_EMAIL +
-            " and we'll add you to the list.";
+          status.textContent = 'We couldn’t verify your browser. Email ' + CONTACT_EMAIL +
+            ' and we’ll add you to the list.';
           lock(false);
           resetChallenge();
           return;
@@ -743,22 +565,25 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
         // Retire the form on success so it cannot be submitted twice, moving focus
-        // to the confirmation first — otherwise hiding it strands focus on <body>.
+        // to the confirmation first; otherwise hiding it strands focus on <body>.
         // Clear and unlock before hiding, so that even if the form somehow stays
         // visible it never sits there holding a stale address and "Adding you…".
-        status.textContent = "You're on the list — we'll email you the moment revery is live.";
+        status.textContent = 'You’re on the list. We’ll email you the moment revery is live.';
         form.reset();
         lock(false);
         status.focus();
         form.hidden = true;
       } catch (err) {
-        status.textContent = 'Something went wrong — please try again in a moment.';
+        status.textContent = 'Something went wrong. Please try again in a moment.';
         lock(false);
         resetChallenge();
       }
     });
   });
 </script>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback" async defer></script>
 

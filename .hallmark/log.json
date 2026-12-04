@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Bento Grid",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Index",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "product sample in hero, solo, shared, capture, calendar",
+  "photos": [],
+  "entry": "/",
+  "fingerprint": "Hanging|Asymmetric spans|Bleed-colour block|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "Hero (On this day)",
+   "Statement",
+   "Switcher",
+   "Bento",
+   "Rows on band",
+   "Grid",
+   "Form"
+  ],
+  "signature": "the On this day screen, dated today",
+  "waived": [
+   "7b",
+   "22"
+  ],
+  "prompt": "waitlist landing page for an encrypted shared journal app",
+  "date": "2026-12-04"
+ }
+]

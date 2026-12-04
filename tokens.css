@@ -1,0 +1,107 @@
+/* Revery Design System (tokens.json), light and dark (Charcoal) themes, in OKLCH.
+   The theme follows the device; there is no toggle. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+/* Memory text, as the app sets it (design system Option 1, alt-memory). */
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("/fonts/ZillaSlab-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Light: bg #FFFFFF · surface-muted #F7F8F7 · border #E4E7E4 · border-strong #CBD2CE
+     text #16211D · secondary #5B6B65 · accent #0F6E56 / hover #0B5744 / soft #E1F5EE */
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(97.8% 0.003 165);
+  --color-paper-3: oklch(92.5% 0.005 146);
+  --color-raised: oklch(100% 0 0);
+  --color-ink: oklch(23.6% 0.017 170);
+  --color-ink-2: oklch(51.3% 0.021 171);
+  --color-muted: oklch(51.3% 0.021 171);
+  --color-rule: oklch(92.5% 0.005 146);
+  --color-rule-2: oklch(85.7% 0.009 161);
+  --color-accent: oklch(48.1% 0.091 170);
+  --color-accent-hover: oklch(40.8% 0.076 171);
+  --color-accent-soft: oklch(95.3% 0.023 173);
+  --color-accent-ink: oklch(100% 0 0);
+  --color-focus: oklch(48.1% 0.091 170);
+  --color-error: oklch(54.3% 0.174 30);
+  --color-success: oklch(48.1% 0.091 170);
+  /* Warm tints, from the app's MemoryV2 look: tag pills and reaction chips only.
+     warm-tag-fill #fbf6ec · edge #eadfc9 · text #2a2218 · icon #6f6049 */
+  --color-warm-fill: #fbf6ec;
+  --color-warm-edge: #eadfc9;
+  --color-warm-text: #2a2218;
+  --color-warm-icon: #6f6049;
+  /* The trust band: the system's dark surface on a light page. */
+  --color-band: oklch(23.6% 0.017 170);
+  --color-band-ink: oklch(94.6% 0.004 170);
+  --color-band-muted: oklch(78% 0.012 170);
+  --color-band-rule: oklch(36% 0.016 170);
+  --color-band-accent: oklch(76.5% 0.115 168);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-outlier: "Zilla Slab", Georgia, "Times New Roman", serif;
+  --display-weight: 600;
+
+  --radius-card: 16px; --radius-input: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(23.6% 0.017 170 / 0.05);
+  --tracking-display: -0.025em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Charcoal: bg #111213 · surface #1A1B1D · surface-muted #222326 · border #2E3033
+       text #ECEDEE · secondary #A9ACB0 · accent #5DCAA5 / hover #78D6B4 / soft #16352D */
+    --color-paper: oklch(18.2% 0.004 248);
+    --color-paper-2: oklch(22.2% 0.005 264);
+    --color-paper-3: oklch(25.6% 0.006 271);
+    --color-raised: oklch(27.5% 0.007 268);
+    --color-ink: oklch(94.6% 0.004 250);
+    --color-ink-2: oklch(74.3% 0.007 255);
+    --color-muted: oklch(74.3% 0.007 255);
+    --color-rule: oklch(30.8% 0.006 258);
+    --color-rule-2: oklch(35.9% 0.008 256);
+    --color-accent: oklch(76.5% 0.115 168);
+    --color-accent-hover: oklch(80.8% 0.103 168);
+    --color-accent-soft: oklch(30.2% 0.040 174);
+    --color-accent-ink: oklch(23.1% 0.039 175);
+    --color-focus: oklch(76.5% 0.115 168);
+    --color-error: oklch(72.8% 0.118 27);
+    --color-success: oklch(76.5% 0.115 168);
+    --color-warm-fill: #24221d;
+    --color-warm-edge: #3a3326;
+    --color-warm-text: #f5eedf;
+    --color-warm-icon: #a89b84;
+    --color-band: oklch(25.6% 0.006 271);
+    --color-band-ink: oklch(94.6% 0.004 250);
+    --color-band-muted: oklch(74.3% 0.007 255);
+    --color-band-rule: oklch(35.9% 0.008 256);
+    --color-band-accent: oklch(76.5% 0.115 168);
+    --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.2);
+  }
+}
