@@ -10,9 +10,12 @@ privacy/, terms/, legal.css             legal pages
 fonts/                                  Space Grotesk SemiBold (OFL), from the Revery Design System
 _headers                                content type for the file below
 .well-known/apple-app-site-association  universal links — the iOS app depends on this
-_routes.json                            confines Functions to /api/* and /@*
+_routes.json                            confines Functions to /api/*, /@* and /join
 functions/api/waitlist.js               POST /api/waitlist — waitlist signups
 functions/[handle].js                   GET /@<handle> — profile-link page for people without the app
+functions/join.js                       GET /join?token= — the same page for older invite links
+functions/_invite-page.js               their shared template; APP_LIVE flips it from waitlist to App Store
+img/invite-card.png                     the link preview image (og:image) for both
 schema.sql                              the D1 table behind it
 ```
 

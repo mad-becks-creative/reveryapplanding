@@ -35,3 +35,15 @@
   .doc__head, .doc__body { grid-column: 1 / -1; }
   .doc__body h2::before { position: static; display: inline-block; min-width: 2em; margin-right: 0; }
 }
+
+/* The circle-link page (functions/_invite-page.js): getting the app, or opening it. */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background: var(--color-accent); color: var(--color-accent-ink); box-shadow: var(--cast-stock); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--quiet { background: transparent; color: var(--color-accent); box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+.doc__body a.btn { color: var(--color-accent-ink); text-decoration: none; }
+.doc__body a.btn--quiet { color: var(--color-accent); }
+.invite-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.invite-note { font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (max-width: 30rem) { .invite-actions .btn { flex: 1 1 100%; } }
