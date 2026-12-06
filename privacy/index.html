@@ -22,7 +22,7 @@
     <div class="container">
       <header class="doc__head">
         <h1>Privacy Policy</h1>
-        <p class="effective">Effective September 19, 2026</p>
+        <p class="effective">Effective December 6, 2026</p>
       </header>
 
       <div class="doc__body">
@@ -96,8 +96,25 @@
       servers record basic request information such as IP address, timestamp, and
       error diagnostics. We use these to keep the service running and to investigate
       abuse or outages, and we retain them only for a short operational period.</p>
+      <p><strong>Crash reports.</strong> If the app crashes, it sends a crash report
+      to Firebase Crashlytics the next time it opens. A report holds where in the
+      code the crash happened, the app version, the device model and system version,
+      free memory and storage, the time, and a random identifier for that install of
+      the app. It does not include your account, your name or email address, or any
+      of your content, and we do not attach any of these to it. We use crash reports
+      only to find and fix crashes.</p>
+      <p><strong>Diagnostics you choose to send.</strong> The app keeps a short log
+      of its own errors on your device, so that a problem you hit can be traced
+      later. It holds technical messages, such as a sync that failed or a record
+      that could not be opened. Identifying values in it are redacted on your
+      device before it is written, and it never contains the words, photos, health,
+      or location details of your memories. The log stays on your device and is
+      replaced as it grows. It reaches us only if you send it yourself, from
+      <strong>Settings › Testing › Share diagnostics</strong>, by whatever route you pick in
+      the share sheet. We use a log you send only to investigate the problem you
+      reported, and we delete it once that is resolved.</p>
       <p>We do not use third-party analytics, advertising, or tracking SDKs in the
-      app.</p>
+      app. Crashlytics, above, is used for crash reports only.</p>
 
       <h2 data-num="3.">How we use information</h2>
       <ul>
@@ -129,8 +146,8 @@
       <p>We rely on a small number of infrastructure providers who process data on our
       behalf, under contract, and only to run the service:</p>
       <ul>
-        <li><strong>Google Cloud and Firebase</strong> — authentication and
-        application infrastructure.</li>
+        <li><strong>Google Cloud and Firebase</strong> — authentication,
+        application infrastructure, and crash reports (Firebase Crashlytics).</li>
         <li><strong>Supabase</strong> — managed database and storage hosting.</li>
         <li><strong>Cloudflare</strong> — hosting for this website, the database that
         holds pre-launch waitlist addresses, and the bot check on the waitlist form
