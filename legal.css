@@ -2,7 +2,7 @@
  * paper: oklch(100% 0 0) · accent: oklch(48.1% 0.091 170) · display: Space Grotesk · body: system sans · hero: Banner (the title and its date, then the text) · nav: edge-aligned · footer: statement · signature: kept, the numbered sections with their numbers hanging in the margin
  * axes: light/grotesk-sans/chromatic-green · posture: Restrained · contrast: pass · fold: pass · imagery: none · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E5 S3 R5 V3 · weakest: S, a legal page is a legal page; it earns its keep by reading easily and by sharing the home page's chrome, so nothing was added to it */
-/* Used by /privacy, /terms and the /@handle page (functions/[handle].js). */
+/* Used by /privacy, /terms, /help and the /@handle page (functions/[handle].js). */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./chrome.css");
@@ -21,6 +21,11 @@
 .doc__body h2 { position: relative; max-width: 30ch; margin: var(--space-2xl) 0 var(--space-sm); font-size: var(--text-xl); line-height: 1.25; letter-spacing: -0.01em; }
 /* The section number hangs in the margin, so the headings and the text share one left edge. */
 .doc__body h2::before { content: attr(data-num); position: absolute; right: 100%; margin-right: var(--space-md); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+/* /help: a short contents list, one section per topic, and the parts of a topic under it. */
+.doc__body h3 { max-width: 40ch; margin: var(--space-xl) 0 var(--space-xs); font-size: var(--text-lg); line-height: 1.3; }
+.doc__body [id] { scroll-margin-top: var(--space-xl); }
+.toc { margin-bottom: var(--space-xl); }
+.doc__body .toc ul { list-style: none; padding-left: 0; }
 .doc__body ul { margin: 0 0 var(--space-md); padding-left: var(--space-lg); }
 .doc__body li { margin-bottom: var(--space-xs); }
 .doc__body li::marker { color: var(--color-accent); }
