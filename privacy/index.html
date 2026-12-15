@@ -92,6 +92,14 @@
       note you add. The person you report is not told. We keep reports for as long as we need
       them to investigate and act on abuse, and they stay after either account is
       deleted.</p>
+      <p><strong>Weather.</strong> When you write a memory, revery can add the
+      weather where and when it happened. To look it up, your device sends
+      Apple's WeatherKit service an approximate location, rounded to about
+      10&nbsp;km, and the hour. Nothing that identifies you or your account goes
+      with it, and the weather that comes back is encrypted with the rest of the
+      memory, like everything else in it. You can turn this off in
+      Settings&nbsp;›&nbsp;Journal&nbsp;›&nbsp;Add weather, or add the weather
+      yourself.</p>
       <p><strong>Technical logs.</strong> Like any service on the internet, our
       servers record basic request information such as IP address, timestamp, and
       error diagnostics. We use these to keep the service running and to investigate
@@ -149,6 +157,8 @@
         <li><strong>Google Cloud and Firebase</strong> — authentication,
         application infrastructure, and crash reports (Firebase Crashlytics).</li>
         <li><strong>Supabase</strong> — managed database and storage hosting.</li>
+        <li><strong>Apple</strong> — WeatherKit, which supplies the weather for a
+        memory from an approximate location and time.</li>
         <li><strong>Cloudflare</strong> — hosting for this website, the database that
         holds pre-launch waitlist addresses, and the bot check on the waitlist form
         (Cloudflare Turnstile), which confirms a submission came from a real browser.
