@@ -100,6 +100,13 @@
       memory, like everything else in it. You can turn this off in
       Settings&nbsp;›&nbsp;Journal&nbsp;›&nbsp;Add weather, or add the weather
       yourself.</p>
+      <p><strong>Books.</strong> A memory can be about a book. To find one, your
+      device sends the words you type in the book search, or the book you picked,
+      to our server, which asks Open Library for the title, author and cover. Only
+      those words go: not your account, your name, or anything you have written.
+      Our server does not log them, and Open Library sees only our server, not
+      your device. The book and its cover are then encrypted with the rest of the
+      memory. You can always add a book yourself instead, without searching.</p>
       <p><strong>Technical logs.</strong> Like any service on the internet, our
       servers record basic request information such as IP address, timestamp, and
       error diagnostics. We use these to keep the service running and to investigate
@@ -159,6 +166,9 @@
         <li><strong>Supabase</strong> — managed database and storage hosting.</li>
         <li><strong>Apple</strong> — WeatherKit, which supplies the weather for a
         memory from an approximate location and time.</li>
+        <li><strong>Open Library</strong>, a project of the Internet Archive —
+        book titles, authors and covers. Our server sends it only the words of a
+        book search, never anything about you.</li>
         <li><strong>Cloudflare</strong> — hosting for this website, the database that
         holds pre-launch waitlist addresses, and the bot check on the waitlist form
         (Cloudflare Turnstile), which confirms a submission came from a real browser.
